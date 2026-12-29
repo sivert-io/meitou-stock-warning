@@ -11,6 +11,7 @@ public sealed class StockWarningMod : IMod
 
     public void Initialize(ModContext context)
     {
+        Look.Warm();
         context.AddSettings(Settings);
         context.AddSystem("stockwarning", build => new StockSystem(build.Find<PopulationSystem>(), context.Folder), SystemAnchor.End);
         var panel = new StockPanel(context);
