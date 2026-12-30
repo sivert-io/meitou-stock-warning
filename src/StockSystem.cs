@@ -98,7 +98,7 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
 
     static Warning? Food(World world, PopulationData data, List<(Machine Machine, BuildSite Site)> stores)
     {
-        float need = 0, have = 0;
+        float need = 0, have = 0, townNeed = 0, townHave = 0;
         int eaters = 0;
         var table = world.Characters;
         float day = data.Bodies.Constants.StarvationTime * data.BodyOptions.HungerTime / 24;    // days one full unit of food lasts a normal person
@@ -107,25 +107,32 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
         for (int slot = 0; slot < table.HighWater; slot++)
         {
             if (table.Cold(slot) is not { IsPlayer: true, DiedTick: < 0 } cold || cold.Faction != world.Player.Faction) continue;
-            if (cold.Inventory is { } bag) have += bag.All().Where(i => i.IsFood).Sum(i => i.Nutrition * i.Quantity);
+            bool mine = Town.Led(world, cold);
+            if (mine && cold.Inventory is { } bag) have += bag.All().Where(i => i.IsFood).Sum(i => i.Nutrition * i.Quantity);
             // Skeletons don't eat, and animals live on other things
             if (cold.Race is not { IsRobot: false } race || SquadRegistry.IsAnimal(cold)) continue;
+            if (!mine) { townNeed += race.HungerRate / day; continue; }
             need += race.HungerRate / day;
             eaters++;
         }
         if (eaters == 0 || need <= 0) return null;
         (float Most, Vector3 At) best = (0, default);
+        var town = Town.Boxes(world);
         foreach (var (machine, site) in stores)
         {
             float here = machine.Storage!.Items.Where(i => i.IsFood).Sum(i => i.Nutrition * i.Quantity);
-            have += here;
+            if (town.Contains(site.Id)) townHave += here;
+            else have += here;
             if (here > best.Most) best = (here, site.Position);
         }
+        // Your people eat their own food first and then share what's left of the town stock. The townspeople eat from that the whole time
         float days = have / need;
+        days += Math.Max(0, townHave - townNeed * days) / (need + townNeed);
+        if (Testing) _food = $"mine {have:0.##} for {eaters} ({need:0.###} a day), town {townHave:0.##} ({townNeed:0.###} a day, {town.Count} boxes): {days:0.##} days";
         if (days > StockWarningMod.Settings.FoodDays) return null;
         string who = eaters == 1 ? "1 person" : $"{eaters} people";
-        return new Warning("food", Kind.Food, "Food", have <= 0.01f ? "none left" : "for " + Days(days),
-            have <= 0.01f ? $"You have {who} to feed and nothing for them to eat" : $"Everything in your storage and bags, shared by {who}. Meat and grain that still has to be cooked doesn't count",
+        return new Warning("food", Kind.Food, "Food", have + townHave <= 0.01f ? "none left" : "for " + Days(days),
+            have + townHave <= 0.01f ? $"You have {who} to feed and nothing for them to eat" : $"Everything in your storage and bags, shared by {who}{(townHave > 0 && townNeed > 0 ? " and the townspeople, who eat from the town stock" : "")}. Meat and grain that still has to be cooked doesn't count",
             days < 1, best.Most > 0 ? [best.At] : []);
     }
 
@@ -245,8 +252,9 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
     }
 
     // MEITOU_STOCK_TEST=1 writes the list to test.txt in the mod's folder
+    static string _food = "";
     static readonly bool Testing = Environment.GetEnvironmentVariable("MEITOU_STOCK_TEST") is { Length: > 0 };
 
-    void Log(World world) => File.WriteAllText(Path.Combine(folder, "test.txt"), $"tick {world.Tick} hour {world.GameHours:0.00}, {_used.Count} used, {_counts.Count} counted\n"
+    void Log(World world) => File.WriteAllText(Path.Combine(folder, "test.txt"), $"tick {world.Tick} hour {world.GameHours:0.00}, {_used.Count} used, {_counts.Count} counted\n{_food}\n"
         + string.Join("\n", Published.Select(w => $"{w.Kind} | {w.What} | {w.State} | {w.Hint} | {w.Places.Count}")) + "\n");
 }
