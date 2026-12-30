@@ -65,6 +65,7 @@ Needs the .NET 11 SDK. Run `.\build.ps1`. It builds the mod and copies it to Ken
 - You can move the list with the game's own **Edit HUD layout**.
 - It has no window and no key. The settings are with the game's other mod settings.
 - Food that still has to be cooked, like raw meat and grain, doesn't count as food.
+- Works with the Fiefdom mod. Townspeople only share the food in your town stock, so they don't count against your own food.
 
 ## Something not working?
 
