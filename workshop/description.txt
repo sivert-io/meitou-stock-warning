@@ -9,6 +9,7 @@ Stock Warning does. When your food or a machine is about to run out of something
 
 [img]https://raw.githubusercontent.com/sivert-io/meitou-stock-warning/main/images/sw_1_list.jpg[/img]
 
+[url=https://mods.sivert.io/stock-warning][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/guide.jpg[/img][/url]
 [b]For more details, pictures and help, visit [url=https://mods.sivert.io/stock-warning]mods.sivert.io/stock-warning[/url][/b]
 
 [hr][/hr]
