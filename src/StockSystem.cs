@@ -117,7 +117,7 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
         }
         if (eaters == 0 || need <= 0) return null;
         (float Most, Vector3 At) best = (0, default);
-        var town = Town.Boxes(world);
+        var town = Town.Stock(world);
         foreach (var (machine, site) in stores)
         {
             float here = machine.Storage!.Items.Where(i => i.IsFood).Sum(i => i.Nutrition * i.Quantity);

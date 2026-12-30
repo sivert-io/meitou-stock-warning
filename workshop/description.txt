@@ -1,77 +1,53 @@
 [h1]Stock Warning[/h1]
-[b]Early Alpha.[/b] It's been tested in the game, but nobody has played with it for long yet. If something is off, or you want it to work differently, leave a comment.
+[b]Early Alpha.[/b] If something is off, or you want it to work differently, leave a comment.
 
 The base runs fine, so you go off exploring. Two days later the bread is gone, because the oven had no flour, because the mill ran out of wheat. And nobody told you.
 
 Stock Warning does. When your food or a machine is about to run out of something, it shows up in a small list on the screen. When everything is fine, there's no list.
-[img]https://raw.githubusercontent.com/sivert-io/meitou-stock-warning/main/images/sw_1_list.jpg[/img]
 
 [b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url] 0.51.0 or newer[/b], the open-source Kenshi client. Tested on Meitou 0.59.2.
 
+[img]https://raw.githubusercontent.com/sivert-io/meitou-stock-warning/main/images/sw_1_list.jpg[/img]
+
+[b]For more details, pictures and help, visit [url=https://mods.sivert.io/stock-warning]mods.sivert.io/stock-warning[/url][/b]
+
 [hr][/hr]
 
-[h2]Features[/h2]
+[h2]What it does[/h2]
 [list]
-[*][b]Warns you early.[/b] You hear about food when there's three days left. For materials it's 12 hours. You can change both.
-[*][b]Tells you what stopped.[/b] It lists machines that are out of something, full or without power.
-[*][b]Skips what you don't use.[/b] A machine nobody has touched in the last day isn't on the list.
+[*][b]Warns you early.[/b] Three days for food, 12 hours for materials. You can change both.
+[*][b]Tells you what stopped.[/b] Machines that are out of something, full or without power.
+[*][b]Takes you there.[/b] Click a line and the camera goes to it.
 [*][b]Only looks.[/b] It never moves items or gives anyone orders.
 [/list]
 
+[h2]How to start[/h2]
+There's nothing to open. The list shows up in the top right when something is running low.
+
+It needs the Meitou interface, not the classic one.
+
 [hr][/hr]
 
-[h2]How to use it[/h2]
-[h3]1. Read the list[/h3]
-It's in the top right. It tells you how many days your food will last, and which machines have a problem. It shows six lines at most, so it won't cover the screen.
-
-[h3]2. Click a line to go there[/h3]
-The camera moves to the machine. If more than one has the same problem, click again to see the next one.
-[img]https://raw.githubusercontent.com/sivert-io/meitou-stock-warning/main/images/sw_2_farm.jpg[/img]
-
-[h3]3. Hide what you don't care about[/h3]
-Click [b]Hide[/b], and the line stays away until you've fixed the problem and it happens again.
+[h2]Works with[/h2]
+[list]
+[*][b]My other mods:[/b] all twelve work together. Each one works on its own too.
+[*][b]Fiefdom:[/b] townspeople only share the food in your town stock, so they don't count against your own food.
+[/list]
+Tested with Fiefdom 1.1.1. Does something clash with another mod? Tell me in a comment, and I'll look at it.
 
 [hr][/hr]
 
 [h2]Install[/h2]
 [olist]
 [*]Get [url=https://github.com/VlcekM/MeitouClient]Meitou[/url] if you don't have it. This mod does nothing in normal Kenshi.
-[*]Subscribe here.
-[*]Turn on [b]StockWarning[/b] in the Meitou launcher's mod list.
-[*]Click [b]Main menu[/b] in the launcher and load your save from there. Don't use Continue the first time: it loads the mods your save was made with, so this one won't be on.
+[*]Subscribe here, and turn on [b]StockWarning[/b] in the Meitou launcher's mod list.
+[*]Click [b]Main menu[/b] in the launcher and load your save from there. Don't use Continue the first time, or the mod won't be on.
 [/olist]
-[img]https://raw.githubusercontent.com/sivert-io/meitou-stock-warning/main/images/launcher.jpg[/img]
+
+Still not working? Look at [url=https://mods.sivert.io/stock-warning]the mod's page[/url], or leave a comment with your Meitou version and what you see.
 
 [hr][/hr]
-
-[h2]Good to know[/h2]
-[list]
-[*]It needs the Meitou interface, not the classic one.
-[*]You can move the list with the game's own [b]Edit HUD layout[/b].
-[*]It has no window and no key. The settings are with the game's other mod settings.
-[*]Food that still has to be cooked, like raw meat and grain, doesn't count as food.
-[*]Works with the Fiefdom mod. Townspeople only share the food in your town stock, so they don't count against your own food.
-[/list]
-
-[hr][/hr]
-
-[h2]Something not working?[/h2]
-[list]
-[*]Check that the mod is on in the launcher, and that you started with [b]Main menu[/b], not Continue.
-[*]Don't see a list? Then nothing is wrong right now, or you've hidden the line.
-[*]Does it warn you too early? Set the warnings lower in the settings.
-[*]Still stuck? Leave a comment with your Meitou version and what you see. A screenshot helps a lot. You can also [url=https://github.com/sivert-io/meitou-stock-warning/issues]report it on GitHub[/url].
-[/list]
-
-[hr][/hr]
-
-[h2]My other mods[/h2]
-Each mod works on its own. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187]See them all in one collection.[/url]
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/collection.jpg[/img][/url]
-
-[hr][/hr]
-
-Guide with pictures: [url=https://mods.sivert.io/stock-warning]mods.sivert.io/stock-warning[/url]
-Source: [url=https://github.com/sivert-io/meitou-stock-warning]github.com/sivert-io/meitou-stock-warning[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187]All my mods in one collection[/url] - [url=https://github.com/sivert-io/meitou-stock-warning]Source code[/url]
 Unofficial. The Meitou team didn't make it and doesn't endorse it.
