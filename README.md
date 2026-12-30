@@ -2,14 +2,20 @@
 
 # Meitou Stock Warning
 
-Tells you early when food or materials run low, or a station is stuck.
+Tells you before the food runs out.
+
+> **Early version.** I've tested it in the game, but it hasn't been played much yet. If something is off, or you want it to work differently, [open an issue](https://github.com/sivert-io/meitou-stock-warning/issues).
 
 | | |
 |---|---|
-| **Tested on** | Meitou TODO |
+| **Website** | [mods.sivert.io/stock-warning](https://mods.sivert.io/stock-warning) |
+| **Needs** | Meitou 0.51.0 or newer |
+| **Tested on** | Meitou 0.53.0 |
 | **License** | [PolyForm Noncommercial 1.0.0](LICENSE.md) |
 
 An unofficial community mod for [Meitou](https://github.com/VlcekM/MeitouClient), the open-source Kenshi client. The Meitou team didn't make it and doesn't endorse it.
+
+![The list in the corner of the screen](images/sw_1_list.jpg)
 
 ## Install
 
@@ -41,18 +47,30 @@ Needs the .NET 11 SDK. Run `.\build.ps1`. It builds the mod and copies it to Ken
 
 ## How to use it
 
-**1. TODO first step.** TODO say where to click.
+**1. Read the list.** It's in the top right. It tells you how many days your food will last, and which machines have a problem. It shows six lines at most, so it won't cover the screen.
 
-![TODO what the picture shows](images/TODO.png)
+**2. Click a line to go there.** The camera moves to the machine. If more than one has the same problem, click again to see the next one.
+
+![Somebody working in a cotton field](images/sw_2_farm.jpg)
+
+**3. Hide what you don't care about.** Click **Hide**, and the line stays away until you've fixed the problem and it happens again.
 
 ## Good to know
 
-- TODO limits, and what to do before removing the mod.
+- Warns you early. You hear about food when there's three days left. For materials it's 12 hours. You can change both.
+- Tells you what stopped. It lists machines that are out of something, full or without power.
+- Skips what you don't use. A machine nobody has touched in the last day isn't on the list.
+- Only looks. It never moves items or gives anyone orders.
+- It needs the Meitou interface, not the classic one.
+- You can move the list with the game's own **Edit HUD layout**.
+- It has no window and no key. The settings are with the game's other mod settings.
+- Food that still has to be cooked, like raw meat and grain, doesn't count as food.
 
 ## Something not working?
 
 - Check that the mod is on in the launcher, and that you started with **Main menu**, not **Continue**.
-- TODO the button or menu people won't find, and what it needs before it shows.
+- Don't see a list? Then nothing is wrong right now, or you've hidden the line.
+- Does it warn you too early? Set the warnings lower in the settings.
 - Still stuck? [Open an issue](https://github.com/sivert-io/meitou-stock-warning/issues) with your Meitou version and what you see. A screenshot helps a lot.
 
 <details>
@@ -69,7 +87,7 @@ Needs the .NET 11 SDK. Run `.\build.ps1`. It builds the mod and copies it to Ken
 
 ## My other mods
 
-Each mod works on its own. [Get them all in one collection.](https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187)
+Each mod works on its own. [Get them all in one collection.](https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187) Or see them all at [mods.sivert.io](https://mods.sivert.io).
 
 [![Meitou Work Manager](https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/banner.jpg)](https://github.com/sivert-io/meitou-work-manager)
 
