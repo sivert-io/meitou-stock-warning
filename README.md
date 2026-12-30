@@ -10,7 +10,7 @@ Tells you before the food runs out.
 |---|---|
 | **Website** | [mods.sivert.io/stock-warning](https://mods.sivert.io/stock-warning) |
 | **Needs** | Meitou 0.51.0 or newer |
-| **Tested on** | Meitou 0.53.0 |
+| **Tested on** | Meitou 0.59.2 |
 | **License** | [PolyForm Noncommercial 1.0.0](LICENSE.md) |
 
 An unofficial community mod for [Meitou](https://github.com/VlcekM/MeitouClient), the open-source Kenshi client. The Meitou team didn't make it and doesn't endorse it.
