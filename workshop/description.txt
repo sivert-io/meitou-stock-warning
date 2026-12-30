@@ -1,5 +1,5 @@
 [h1]Stock Warning[/h1]
-[b]Early version.[/b] I've tested it in the game, but it hasn't been played much yet. If something is off, or you want it to work differently, leave a comment.
+[b]Early version.[/b] It's been tested in the game, but nobody has played with it for long yet. If something is off, or you want it to work differently, leave a comment.
 
 The base runs fine, so you go off exploring. Two days later the bread is gone, because the oven had no flour, because the mill ran out of wheat. And nobody told you.
 
