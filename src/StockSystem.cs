@@ -16,7 +16,7 @@ enum Kind { Food, Out, NoPower, Full, Waiting, Low }
 sealed record Warning(string Key, Kind Kind, string What, string State, string Hint, bool Bad, IReadOnlyList<Vector3> Places);
 
 // Counts food and materials, and looks at the stations you use. It only looks, and changes nothing in the world
-sealed class StockSystem(PopulationSystem? population, string folder) : ITickSystem, IModSaveData, IWorldReady
+sealed class StockSystem(PopulationSystem? population, string folder) : ITickSystem, IModSaveData, IWorldReady, ISnapshotSource
 {
     const int LookEveryTicks = 60;
     const double SampleHours = 0.5, WatchHours = 8;     // how often materials are counted, and how far back the pace is measured
@@ -33,6 +33,11 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
     double _sampled = double.NegativeInfinity;
     long _next;
     bool _failed;
+
+    object? ISnapshotSource.Publish(World world) => Coop<(IReadOnlyList<Warning> Warnings, int Loaded)>.Send((Published, Loaded));
+
+    // On a player's side of a shared game
+    internal static void Receive(WorldSnapshot snapshot) => Coop<(IReadOnlyList<Warning> Warnings, int Loaded)>.Receive(snapshot, got => (Published, Loaded) = got);
 
     public void Ready(World world, bool fromSave)
     {
