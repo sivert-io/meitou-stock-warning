@@ -15,8 +15,14 @@ enum Kind { Food, Out, NoPower, Full, Waiting, Low }
 // One line. Places: where to look, one for each station it's about. Bad: it has already gone wrong
 sealed record Warning(string Key, Kind Kind, string What, string State, string Hint, bool Bad, IReadOnlyList<Vector3> Places);
 
+// One simulation side for each clan
+sealed class StockClans(Func<StockSystem> make) : PerClan<(IReadOnlyList<Warning> Warnings, int Loaded)>(make), IModSaveData
+{
+    protected override object Send(List<(int Clan, (IReadOnlyList<Warning> Warnings, int Loaded) View)> all) => Coop<(IReadOnlyList<Warning> Warnings, int Loaded)>.Send(all);
+}
+
 // Counts food and materials, and looks at the stations you use. It only looks, and changes nothing in the world
-sealed class StockSystem(PopulationSystem? population, string folder) : ITickSystem, IModSaveData, IWorldReady, ISnapshotSource
+sealed class StockSystem(PopulationSystem? population, string folder) : IModSaveData, IClanBrain<(IReadOnlyList<Warning> Warnings, int Loaded)>
 {
     const int LookEveryTicks = 60;
     const double SampleHours = 0.5, WatchHours = 8;     // how often materials are counted, and how far back the pace is measured
@@ -34,10 +40,20 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
     long _next;
     bool _failed;
 
-    object? ISnapshotSource.Publish(World world) => Coop<(IReadOnlyList<Warning> Warnings, int Loaded)>.Send((Published, Loaded));
+    public (IReadOnlyList<Warning> Warnings, int Loaded) Shown => (Published, Loaded);
+
+    object IClanBrain<(IReadOnlyList<Warning> Warnings, int Loaded)>.Blank => ((IReadOnlyList<Warning> Warnings, int Loaded))(Array.Empty<Warning>(), 0);
+
+    object IClanBrain<(IReadOnlyList<Warning> Warnings, int Loaded)>.Screen
+    {
+        get => Shown;
+        set => Put(((IReadOnlyList<Warning> Warnings, int Loaded))value);
+    }
 
     // On a player's side of a shared game
-    internal static void Receive(WorldSnapshot snapshot) => Coop<(IReadOnlyList<Warning> Warnings, int Loaded)>.Receive(snapshot, got => (Published, Loaded) = got);
+    internal static void Receive(WorldSnapshot snapshot) => Coop<(IReadOnlyList<Warning> Warnings, int Loaded)>.Receive(snapshot, Put);
+
+    static void Put((IReadOnlyList<Warning> Warnings, int Loaded) got) => (Published, Loaded) = got;
 
     public void Ready(World world, bool fromSave)
     {
@@ -75,7 +91,7 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
         var all = new Dictionary<string, int>();        // and in the stations too
         foreach (var machine in world.Machines.All)
         {
-            if (world.Buildings.Find(machine.Site) is not { Complete: true, Destroyed: false } site || site.Owner != world.Player.Faction) continue;
+            if (world.Buildings.Find(machine.Site) is not { Complete: true, Destroyed: false } site || site.Owner != Clan.Faction) continue;
             if (machine.Storage is { } storage)
             {
                 stores.Add((machine, site));
@@ -101,7 +117,7 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
 
     // ---- Food
 
-    static Warning? Food(World world, PopulationData data, List<(Machine Machine, BuildSite Site)> stores)
+    Warning? Food(World world, PopulationData data, List<(Machine Machine, BuildSite Site)> stores)
     {
         float need = 0, have = 0, townNeed = 0, townHave = 0;
         int eaters = 0;
@@ -111,7 +127,7 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
         var home = new Dictionary<Vector3, int>();
         for (int slot = 0; slot < table.HighWater; slot++)
         {
-            if (table.Cold(slot) is not { IsPlayer: true, DiedTick: < 0 } cold || cold.Faction != world.Player.Faction) continue;
+            if (Clan.Ours(world, slot) is not { IsPlayer: true, DiedTick: < 0 } cold || cold.Faction != Clan.Faction) continue;
             bool mine = Town.Led(world, cold);
             if (mine && cold.Inventory is { } bag) have += bag.All().Where(i => i.IsFood).Sum(i => i.Nutrition * i.Quantity);
             // Skeletons don't eat, and animals live on other things
@@ -257,7 +273,7 @@ sealed class StockSystem(PopulationSystem? population, string folder) : ITickSys
     }
 
     // MEITOU_STOCK_TEST=1 writes the list to test.txt in the mod's folder
-    static string _food = "";
+    string _food = "";
     static readonly bool Testing = Environment.GetEnvironmentVariable("MEITOU_STOCK_TEST") is { Length: > 0 };
 
     void Log(World world) => File.WriteAllText(Path.Combine(folder, "test.txt"), $"tick {world.Tick} hour {world.GameHours:0.00}, {_used.Count} used, {_counts.Count} counted\n{_food}\n"

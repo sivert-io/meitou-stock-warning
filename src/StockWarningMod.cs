@@ -14,7 +14,11 @@ public sealed class StockWarningMod : IMod
         Look.Warm();
         context.AddSettings(Settings);
         context.RegisterSnapshotExtra("stockwarning.view", new SharedCodec<(IReadOnlyList<Warning> Warnings, int Loaded)>());
-        context.AddSystem("stockwarning", build => new StockSystem(build.Find<PopulationSystem>(), context.Folder), SystemAnchor.End);
+        context.AddSystem("stockwarning", build =>
+        {
+            var population = build.Find<PopulationSystem>();
+            return new StockClans(() => new StockSystem(population, context.Folder));
+        }, SystemAnchor.End);
         context.AddFrame(frame => StockSystem.Receive(frame.Snapshot));
         var panel = new StockPanel(context);
         context.AddFrame(panel.Frame);
