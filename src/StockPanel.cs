@@ -42,7 +42,7 @@ sealed class StockPanel(ModContext context)
         _hidden.RemoveWhere(k => list.All(w => w.Key != k));
         var food = list.FirstOrDefault(w => w.Kind == Kind.Food);
         if (food is not null && !_food && StockWarningMod.Settings.Say)
-            frame.Notify(food.Places.Count == 0 ? "You're out of food." : $"Your food lasts {food.State}.", error: true);
+            frame.Notify(food.State == "none left" ? "You're out of food." : $"Your food lasts {food.State}.", error: true);
         _food = food is not null;
     }
 
